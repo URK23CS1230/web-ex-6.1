@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Budget Calculator App</title>
+<!-- Use CDN for jQuery -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+    .header { background: black; color: white; padding: 15px; text-align: center; font-size: 24px; font-weight: bold; }
+    .container { width: 600px; margin: 30px auto; background: #fff; padding: 25px; border-radius: 10px; text-align: center; }
+    input { padding: 8px; margin: 10px; width: 100px; border: 1px solid #ccc; border-radius: 5px; text-align: center; }
+    button { background: #1a4fb5; color: white; border: none; padding: 12px 20px; border-radius: 5px; font-size: 16px; cursor: pointer; }
+    button:hover { background: #003580; }
+    .result-box { display: inline-block; width: 130px; margin: 15px; padding: 15px; border-radius: 8px; color: white; font-weight: bold; box-shadow: 0px 3px 8px rgba(0,0,0,0.2); }
+    .rent { background: #004aad; }
+    .acc { background: #2e8b57; }
+    .eme { background: #007bff; }
+    .sav { background: #b22234; }
+</style>
+</head>
+<body>
+<div class="header">Budget Calculator App</div>
+<div class="container">
+    <p>Enter Amount that you want to Manage</p>
+    <input type="number" id="amount" placeholder="Enter amount"><br>
+    <p>How would you like to divide your money?</p>
+    Room Rent(%) <input type="number" id="rent">
+    Accessories(%) <input type="number" id="acc">
+    Emergency(%) <input type="number" id="eme">
+    Saving(%) <input type="number" id="sav"><br><br>
+    <button id="btn">Evaluate My Money</button>
+    <div id="results"></div>
+</div>
+
+<script>
+$(document).ready(function(){
+    $("#btn").click(function(){
+        let amt = parseFloat($("#amount").val());
+        let rent = parseFloat($("#rent").val());
+        let acc = parseFloat($("#acc").val());
+        let eme = parseFloat($("#eme").val());
+        let sav = parseFloat($("#sav").val());
+
+        // Check for missing or invalid inputs
+        if(isNaN(amt) || isNaN(rent) || isNaN(acc) || isNaN(eme) || isNaN(sav)) {
+            alert("Please enter all values correctly.");
+            return;
+        }
+
+        let total = rent + acc + eme + sav;
+        if(total !== 100){
+            alert("Total percentage must be 100%");
+            return;
+        }
+
+        let rentVal = (amt * rent / 100).toFixed(2);
+        let accVal = (amt * acc / 100).toFixed(2);
+        let emeVal = (amt * eme / 100).toFixed(2);
+        let savVal = (amt * sav / 100).toFixed(2);
+
+        $("#results").html(
+            '<div class="result-box rent">Room Rent<br>Rs.'+rentVal+'</div>' +
+            '<div class="result-box acc">Accessories<br>Rs.'+accVal+'</div>' +
+            '<div class="result-box eme">Emergency<br>Rs.'+emeVal+'</div>' +
+            '<div class="result-box sav">Saving<br>Rs.'+savVal+'</div>'
+        );
+    });
+});
+</script>
+</body>
+</html>
